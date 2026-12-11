@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "phpgui-legacy",
+      "type": "shell",
+      "command": "docker build -t applejuicenet/phpaj-legacy:dev --target dev -f Dockerfile . && docker run --rm --name phpaj --env-file .env -p 9999:80 -p 9998:443 -v \"${workspaceFolder}:/var/www/html/\" applejuicenet/phpaj-legacy:dev",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
